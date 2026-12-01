@@ -1,0 +1,7 @@
+name: AoC2026
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+prefix: C:\Users\wyatt\anaconda3\envs\AoC2026
