@@ -1,4 +1,4 @@
-PART = 1
+PART = 2
 
 def main():
     with open("./input.txt", "r") as file:
@@ -6,14 +6,15 @@ def main():
     
     counts = {}
     for item in data:
-        try:
+        if item in counts.keys():
             counts[item] += 1
-        except KeyError:
+        else:
             counts[item] = 1
-    if PART == 1:
-        sortedCounts = dict(sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3])
-    else:
+            
+    if PART == 2:
         sortedCounts = dict(sorted(counts.items(), key=lambda x: x[1], reverse=False)[:3])
+    else:
+        sortedCounts = dict(sorted(counts.items(), key=lambda x: x[1], reverse=True)[:3])
         
     product = 1
     for key in sortedCounts.keys():
