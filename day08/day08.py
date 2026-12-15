@@ -8,23 +8,27 @@ def main():
 
     sequence = seed
 
+    answer = ""
+        
+    a = 0
+    b = len(seed)
+    while(b <= start):
+        a += 1
+        b += a
+    
+    a -= 1
+    b -= 1 
+    diff = b - start
+
     i = 0
-    while(len(sequence) <= start + length):
-
-        #print(sequence[i:i+i+1][::-1])
-        #print(f"{len(sequence)} / {start+length}")
-        addition = sequence[i:i+i+1][::-1]
-        #print(f"Adding {len(addition)} chars")
-        sequence += addition
-
-        if i < 10:
-            print(sequence[i+1], sequence[len(sequence)-1-1])
-
+    while(len(sequence) <= a+diff+1):
+        sequence += sequence[i:i+i+1][::-1]
         i += 1
 
+    answer = sequence[a+diff-length+1:a+diff+1][::-1]
         
 
-    print(sequence[start:start+length])
+    print(answer)
         
 
     
